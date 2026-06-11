@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lægecenter Korsør | Adresse og åbningstider</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/app.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="languageSwitch">
+      <p>Sprog / Language:</p>
+      <div class="languageSwitchButtons">
+        <button class="langButton activeButton">DA</button>
+        <button class="langButton">EN</button>
+      </div>
+    </div>
+    <nav>
+      <a href="./index.html">
+        <img src="./assets/img/logo.png" alt="Lægecenter Korsørs Logo" />
+      </a>
+      <button class="burgerButton">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="navLinkContainer">
+        <li>
+          <a href="./index.html">Forside</a>
+        </li>
+        <li>
+          <a href="./emergency.html">Akut sygdom</a>
+        </li>
+        <li>
+          <a href="./bloodtestAndEKG.html">Blodprøver og EKG</a>
+        </li>
+        <li class="dropdown">
+          <a href="#">Besøg ved lægen ▾</a>
+          <ul class="dropdownContent">
+            <li>
+              <a href="./timeBooking.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-calendar"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Tidsbestilling</h5>
+                  <p>
+                    Her kan du bestille tid til din konsultation i klinikken
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./onlineConsultation.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-laptop-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Online konsultation</h5>
+                  <p>Her kan du læse om e-konsulation og videokonsulation</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./beforeYourDoctorVisit.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Før dit lægebesøg</h5>
+                  <p>
+                    Her kan du læse om hvordan du forbereder dig til dit
+                    lægebesøg
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./prices.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-notes-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Lægeattester og udeblivelse</h5>
+                  <p>Her kan du læse attester og priser</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./adressAndOpening.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Adresse og åbningstider</h5>
+                  <p>Her er finder du klinikkens adresse og åbningstider</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./criticismAndSuggestions.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-file-pen"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Forslag og kritik</h5>
+                  <p>Her kan du læse om hvordan du giver kritik og forslag</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#">Patientinfo og rettigheder ▾</a>
+          <ul class="dropdownContent">
+            <li>
+              <a href="./assistiveAppliances.html" class="active">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-suitcase-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Hjælpemidler</h5>
+                  <p>
+                    Her kan du læse om hjælpemidler og støtte ved sunhedsbesøg
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./chronicIllness.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Kronisk sygdom</h5>
+                  <p>Her kan du læse om dit forløb som kronikker</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./addictiveDrugs.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-pills"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Vanedannende medicin</h5>
+                  <p>Her kan du læse om regler angående vanedannende medicin</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./privacyPolicy.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-book-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Privatlivspolitik</h5>
+                  <p>Her kan du læse om alle dine rettigheder som patient</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="./news.html">Nyt fra klinikken</a>
+        </li>
+        <li class="dropdown">
+          <a href="#">Om klinikken ▾</a>
+          <ul class="dropdownContent">
+            <li>
+              <a href="./valueHouse.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-house-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Klinikkens værdier</h5>
+                  <p>Her kan du læse om regler angående vanedannende medicin</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./meetTheStaff.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Mød personalet</h5>
+                  <p>
+                    Her kan du læse om hjælpemidler og støtte ved besøg i
+                    klinikken
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./becomeADoctorInTraining.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-user-nurse"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Bliv uddannelseslæge</h5>
+                  <p>
+                    Her kan du læse om muligheden for at blive uddannelseslæge
+                    hos os
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./patientCooperation.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Patient samarbejde</h5>
+                  <p>Her kan du læse om patientsammarbejdet i klinikken</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="./links.html">Nyttige links</a>
+        </li>
+      </ul>
+    </nav>
+    <main>
+      <section class="textSection">
+        <div class="sectionTitel">
+          <h1>Hjælpemidler</h1>
+          <div class="helpTools">
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/speakIcon.png"
+                alt="Læse højt ikon"
+              />
+              Læs op
+            </a>
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/wordbookIcon.png"
+                alt="Ordbog ikon"
+              />
+              Ordbog
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="sectionWithCardsAndPhotos">
+        <div class="sectionWithCardsAndPhotosContent">
+          <div class="textContent">
+            <p>
+              Vi ønsker, at du føler dig tryg og godt støttet gennem hele dit
+              forløb. Derfor er der flere muligheder for støtte og hjælp under
+              samtaler, undersøgelser og behandling.
+            </p>
+          </div>
+          <div class="textContent">
+            <div class="sectionTitel">
+              <h2>Bisidder eller ledsager</h2>
+              <div class="helpTools">
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/speakIcon.png" alt="" />
+                  Læs op
+                </a>
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/wordbookIcon.png" alt="" />
+                  Ordbog
+                </a>
+              </div>
+            </div>
+            <p>
+              Du er altid velkommen til at medbringe en bisidder, ledsager eller
+              pårørende til dine aftaler.
+            </p>
+            <p>
+              Det kan være et familiemedlem, en ven eller en anden person, som
+              du føler dig tryg ved. En bisidder kan blandt andet hjælpe med at:
+            </p>
+            <ul>
+              <li>Skabe tryghed under samtalen</li>
+              <li>Huske vigtig information</li>
+              <li>Stille relevante spørgsmål</li>
+              <li>Støtte dig før, under og efter behandlingen</li>
+            </ul>
+          </div>
+          <div class="textContent">
+            <div class="sectionTitel">
+              <h2>Partsrepræsentant</h2>
+              <div class="helpTools">
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/speakIcon.png" alt="" />
+                  Læs op
+                </a>
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/wordbookIcon.png" alt="" />
+                  Ordbog
+                </a>
+              </div>
+            </div>
+            <p>
+              Du har også mulighed for at lade en partsrepræsentant deltage i
+              dit forløb. Det kan eksempelvis være en pårørende, en fagperson
+              eller en anden person, som hjælper med at varetage dine
+              interesser.
+            </p>
+          </div>
+          <div class="textContent">
+            <div class="sectionTitel">
+              <h2>Tolkebistand</h2>
+              <div class="helpTools">
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/speakIcon.png" alt="" />
+                  Læs op
+                </a>
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/wordbookIcon.png" alt="" />
+                  Ordbog
+                </a>
+              </div>
+            </div>
+            <p>
+              Hvis du har behov for tolk, kan der som udgangspunkt bestilles
+              professionel tolkebistand. Det gælder blandt andet hvis:
+            </p>
+            <ul>
+              <li>Dansk ikke er dit modersmål</li>
+              <li>Du har svært ved at forstå eller tale dansk</li>
+              <li>Du har et hørehandicap</li>
+              <li>Der er behov for ekstra støtte til kommunikationen</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sectionWithCardsAndPhotosSidebar">
+          <img src="./assets/img/photos/laegeOgPatient.png" alt="" />
+          <div class="cardSection sidebarCards">
+            <a href="./privacyPolicy.html" class="linkCard linkCardBlue">
+              <div class="cardHeader">
+                <i class="fa-solid fa-section"></i>
+                <h3>Dine rettigheder</h3>
+              </div>
+              <p>
+                Ønsker du yderligere information om dine rettigheder og
+                muligheder som patient i det danske sundhedsvæsen, kan du finde
+                mere her.
+              </p>
+              <div class="cardFooter">
+                <div class="cornerButton">Privatlivspolitk</div>
+              </div></a
+            >
+            <a href="./links.html" class="linkCard linkCardBlue">
+              <div class="cardHeader">
+                <i class="fa-solid fa-link"></i>
+                <h3>Fandt du ikke hvad du søgte?</h3>
+              </div>
+              <p>
+                På denne side har vi samlet en række nyttige links og
+                informationer, som kan hjælpe dig før, under og efter dit
+                forløb.
+              </p>
+              <div class="cardFooter">
+                <div class="cornerButton">Nyttige links</div>
+              </div></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footerContent">
+        <img
+          src="./assets/img/logoWhite.png"
+          alt="Lægecenter Korsør logo hvid version"
+        />
+        <div class="footerContentColumns">
+          <div class="footerContentColumn">
+            <h4>Adresse</h4>
+            <p>Møllebjergvej 11, Stuen</p>
+            <p>4220 Korsør</p>
+            <a href="./adressAndOpening.html"> Find vej / kørselsvejledning </a>
+          </div>
+          <div class="footerContentColumn">
+            <h4>Åbningstider</h4>
+            <div class="openingHours">
+              <p>Mandag - Torsdag:</p>
+              <p>07:00 - 17:00</p>
+            </div>
+            <div class="openingHours">
+              <p>Fredag:</p>
+              <p>07:00 - 16:00</p>
+            </div>
+            <div class="openingHours">
+              <p>Lørdag - Søndag:</p>
+              <p>Lukket</p>
+            </div>
+            <a href="./adressAndOpening.html"> Alle åbningstider </a>
+          </div>
+          <div class="footerContentColumn footerLinks">
+            <h4>Nyttige links</h4>
+            <a href="https://patientportal.egclinea.com/?id=770" target="_blank"
+              >Patientportalen</a
+            >
+            <a href="./criticismAndSuggestions.html">Kritik og forslag</a>
+            <a href="./privacyPolicy.html">Privatlivspolitik</a>
+            <a href="./links.html">Nyttige links</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

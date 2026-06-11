@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lægecenter Korsør | Online konsultation</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/app.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="languageSwitch">
+      <p>Sprog / Language:</p>
+      <div class="languageSwitchButtons">
+        <button class="langButton activeButton">DA</button>
+        <button class="langButton">EN</button>
+      </div>
+    </div>
+    <nav>
+      <a href="./index.html">
+        <img src="./assets/img/logo.png" alt="Lægecenter Korsørs Logo" />
+      </a>
+      <button class="burgerButton">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="navLinkContainer">
+        <li>
+          <a href="./index.html">Forside</a>
+        </li>
+        <li>
+          <a href="./emergency.html">Akut sygdom</a>
+        </li>
+        <li>
+          <a href="./bloodtestAndEKG.html">Blodprøver og EKG</a>
+        </li>
+        <li class="dropdown">
+          <a href="#">Besøg ved lægen ▾</a>
+          <ul class="dropdownContent">
+            <li>
+              <a href="./timeBooking.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-calendar"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Tidsbestilling</h5>
+                  <p>
+                    Her kan du bestille tid til din konsultation i klinikken
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./onlineConsultation.html" class="active">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-laptop-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Online konsultation</h5>
+                  <p>Her kan du læse om e-konsulation og videokonsulation</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./beforeYourDoctorVisit.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Før dit lægebesøg</h5>
+                  <p>
+                    Her kan du læse om hvordan du forbereder dig til dit
+                    lægebesøg
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./prices.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-notes-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Lægeattester og udeblivelse</h5>
+                  <p>Her kan du læse attester og priser</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./adressAndOpening.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Adresse og åbningstider</h5>
+                  <p>Her er finder du klinikkens adresse og åbningstider</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./criticismAndSuggestions.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-file-pen"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Forslag og kritik</h5>
+                  <p>Her kan du læse om hvordan du giver kritik og forslag</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#">Patientinfo og rettigheder ▾</a>
+          <ul class="dropdownContent">
+            <li>
+              <a href="./assistiveAppliances.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-suitcase-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Hjælpemidler</h5>
+                  <p>
+                    Her kan du læse om hjælpemidler og støtte ved sunhedsbesøg
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./chronicIllness.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Kronisk sygdom</h5>
+                  <p>Her kan du læse om dit forløb som kronikker</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./addictiveDrugs.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-pills"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Vanedannende medicin</h5>
+                  <p>Her kan du læse om regler angående vanedannende medicin</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./privacyPolicy.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-book-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Privatlivspolitik</h5>
+                  <p>Her kan du læse om alle dine rettigheder som patient</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="./news.html">Nyt fra klinikken</a>
+        </li>
+        <li class="dropdown">
+          <a href="#">Om klinikken ▾</a>
+          <ul class="dropdownContent">
+            <li>
+              <a href="./valueHouse.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-house-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Klinikkens værdier</h5>
+                  <p>Her kan du læse om regler angående vanedannende medicin</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./meetTheStaff.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Mød personalet</h5>
+                  <p>
+                    Her kan du læse om hjælpemidler og støtte ved besøg i
+                    klinikken
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./becomeADoctorInTraining.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-user-nurse"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Bliv uddannelseslæge</h5>
+                  <p>
+                    Her kan du læse om muligheden for at blive uddannelseslæge
+                    hos os
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./patientCooperation.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Patient samarbejde</h5>
+                  <p>Her kan du læse om patientsammarbejdet i klinikken</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="./links.html">Nyttige links</a>
+        </li>
+      </ul>
+    </nav>
+    <main>
+      <section class="textSection">
+        <div class="sectionTitel">
+          <h1>Online konsultaition</h1>
+          <div class="helpTools">
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/speakIcon.png"
+                alt="Læse højt ikon"
+              />
+              Læs op
+            </a>
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/wordbookIcon.png"
+                alt="Ordbog ikon"
+              />
+              Ordbog
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="sectionWithCardsAndPhotos">
+        <div class="sectionWithCardsAndPhotosContent">
+          <div class="textContent">
+            <h2>E-konsulation</h2>
+            <p>
+              Du kan her skrive til lægen med spørgsmål over patientportalen,
+              dette kan for eksempel være om blodprøvesvar.
+            </p>
+            <h4>
+              Dette er IKKE til medicin- og tidsbestilling samt akutte
+              henvendelser.
+            </h4>
+            <h4>
+              Vær opmærksom på at der kan være op til 5 arbejdsdages svartid.
+            </h4>
+          </div>
+          <div class="textContent">
+            <div class="sectionTitel">
+              <h2>Videokonsultation</h2>
+              <div class="helpTools">
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/speakIcon.png" alt="" />
+                  Læs op
+                </a>
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/wordbookIcon.png" alt="" />
+                  Ordbog
+                </a>
+              </div>
+            </div>
+            <p>
+              I klinikken er der mulighed for videokonsultation som er en
+              fleksibel måde at have konsultation med din læge og sygeplejerske
+              på.
+            </p>
+            <p>
+              Du er altid velkommen til at bede om en videokonsultation i stedet
+              for en fremmødetid. 
+            </p>
+            <h3>Videotid samme dag</h3>
+            <p>
+              Ønsker du en hurtig (ikke akut) videotid hos lægen, kan du booke
+              en "Videotid samme dag" via tidsbestillingsmodulet
+              på Patientportalen eller "Min læge"-app, læs mere om læge appen
+              under dette afsnit.
+            </p>
+            <p>
+              Tiden kan bookes fra dagen før kl. 12:00 til kl. 08:00 på dagen
+              for tiden.Der vil ikke kunne bookes tid ved en specifik læge. Det
+              vil dog være en fast læge i klinikken, der foretager
+              videokonsultationen. 
+            </p>
+            <h4>
+              HUSK at der her også kan forekomme ventetid! Skulle der opstå
+              tekniske problemer, vil du blive ringet op.
+            </h4>
+            <h3>Hvordan fungerer videokonsultation?</h3>
+            <ol>
+              <li>Download app’en “Min læge” til din telefon eller ipad.</li>
+              <li>Log ind med Mit-ID.</li>
+              <li>
+                På forsiden finder du en fane, hvor du kan trykke “Start
+                videokonsultation”. Herefter kommer du ind i et virtuelt
+                venteværelse. Notér gerne i kommentarfeltet, hvem du skal tale
+                med.
+              </li>
+            </ol>
+            <p>Herefter vil din behandler snakke med dig.</p>
+            <h4>
+              Du kan med fordel tage høretelefoner med mikrofon på, så er lyden
+              bedst.
+            </h4>
+          </div>
+          <div class="textContent">
+            <div class="sectionTitel">
+              <h2>Min læge app</h2>
+              <div class="helpTools">
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/speakIcon.png" alt="" />
+                  Læs op
+                </a>
+                <a href="#" class="btnTool">
+                  <img src="./assets/img/ikoner/wordbookIcon.png" alt="" />
+                  Ordbog
+                </a>
+              </div>
+            </div>
+            <p>
+              Udover vores egen patientportal kan du også benytte "Min læge"
+              app'en, som er en ny indgang til din læge- lige ved hånden
+            </p>
+            <p>
+              App’en "Min læge" giver mobil adgang til, at du kan skrive til
+              egen læge, bestille tid, fornye dine recepter, tjekke henvisning
+              til andre i sundhedsvæsnet og holde styr på dine aftaler hos
+              lægen. App’en kan derudover give adgang til videokonsultation med
+              din læge.
+            </p>
+            <p>
+              Skulle du opleve problemer med app’en, skal du kontakte Sundhed.dk
+              "Min læge" kan downloades fra App-Store og Google Play.
+            </p>
+          </div>
+        </div>
+        <div class="sectionWithCardsAndPhotosSidebar">
+          <div class="cardSection sidebarCards">
+            <a
+              href="https://patientportal.egclinea.com/?id=770"
+              class="linkCard linkCardGreen"
+              target="_blank"
+            >
+              <div class="cardHeader">
+                <i class="fa-solid fa-laptop-medical"></i>
+                <h3>E-Konsultation</h3>
+              </div>
+              <hr />
+              <p>
+                Skriv sikkert til lægen ved ikke-akutte spørgsmål, fx om
+                prøvesvar eller behandling.
+              </p>
+              <p>
+                Kan ikke benyttes til akutte henvendelser eller tidsbestilling.
+              </p>
+              <p class="pFat">Der kan være op til 5 hverdages svartid.</p>
+              <div class="cardFooter">
+                <i class="fa-solid fa-up-right-from-square linkIcon"></i></div
+            ></a>
+            <a
+              href="https://patientportal.egclinea.com/?id=770"
+              class="linkCard linkCardGreen"
+              target="_blank"
+            >
+              <div class="cardHeader">
+                <i class="fa-regular fa-calendar"></i>
+                <h3>Tidsbestilling</h3>
+              </div>
+              <hr />
+              <p>Bestil tid til konsultation hurtigt og nemt online.</p>
+              <p class="pFat">
+                Ved akutte henvendelser beder vi dig kontakte klinikken
+                telefonisk.
+              </p>
+              <div class="cardFooter">
+                <i class="fa-solid fa-up-right-from-square linkIcon"></i></div
+            ></a>
+              <a
+                href="https://apps.apple.com/dk/app/min-l%C3%A6ge/id1445003295"
+                class="linkCard linkCardGreen"
+                target="_blank"
+              >
+                <div class="cardHeader">
+                  <i class="fa-brands fa-app-store-ios"></i>
+                  <h3>App Store</h3>
+                </div>
+                <hr />
+                <p>
+                  Hent min læge appen fra app store og få direkte adgang fra din
+                  iPhone
+                </p>
+                <div class="cardFooter">
+                  <i class="fa-solid fa-up-right-from-square linkIcon"></i></div
+              ></a>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.trifork.minlaege&hl=da"
+                class="linkCard linkCardGreen"
+                target="_blank"
+              >
+                <div class="cardHeader">
+                  <i class="fa-brands fa-google-play"></i>
+                  <h3>Google Play</h3>
+                </div>
+                <hr />
+                <p>
+                  Hent min læge appen fra app store og få direkte adgang fra din
+                  google telefon
+                </p>
+                <div class="cardFooter">
+                  <i class="fa-solid fa-up-right-from-square linkIcon"></i></div
+              ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footerContent">
+        <img
+          src="./assets/img/logoWhite.png"
+          alt="Lægecenter Korsør logo hvid version"
+        />
+        <div class="footerContentColumns">
+          <div class="footerContentColumn">
+            <h4>Adresse</h4>
+            <p>Møllebjergvej 11, Stuen</p>
+            <p>4220 Korsør</p>
+            <a href="./adressAndOpening.html"> Find vej / kørselsvejledning </a>
+          </div>
+          <div class="footerContentColumn">
+            <h4>Åbningstider</h4>
+            <div class="openingHours">
+              <p>Mandag - Torsdag:</p>
+              <p>07:00 - 17:00</p>
+            </div>
+            <div class="openingHours">
+              <p>Fredag:</p>
+              <p>07:00 - 16:00</p>
+            </div>
+            <div class="openingHours">
+              <p>Lørdag - Søndag:</p>
+              <p>Lukket</p>
+            </div>
+            <a href="./adressAndOpening.html"> Alle åbningstider </a>
+          </div>
+          <div class="footerContentColumn footerLinks">
+            <h4>Nyttige links</h4>
+            <a href="https://patientportal.egclinea.com/?id=770" target="_blank"
+              >Patientportalen</a
+            >
+            <a href="./criticismAndSuggestions.html">Kritik og forslag</a>
+            <a href="./privacyPolicy.html">Privatlivspolitik</a>
+            <a href="./links.html">Nyttige links</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
