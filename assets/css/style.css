@@ -1646,3 +1646,9 @@ footer a, footer p {
         padding: var(--tinySpacer);
     }
 }
+
+/* Spatial navigation */
+.spatialNavFocus {
+    outline: 3px solid var(--iconBlue);
+    outline-offset: 3px;
+}

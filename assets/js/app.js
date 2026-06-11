@@ -265,3 +265,143 @@ function hideModal() {
 
 // Og når så der klikkes på elementet som er gemt i variablen houseModalClose skal den køre hideModal.
 houseModalClose.addEventListener("click", hideModal);
+
+// Til spatial navigation, først laver vi en variabel som holder styr på om funktionen er aktiv, og en variabel til det element brugeren står på lige nu.
+let spatialNavActive = false;
+let spatialNavCurrent = null;
+
+// Her finder vi alle de elementer på siden som brugeren kan hoppe mellem, altså links, knapper og lignende som faktisk er synlige.
+function getSpatialNavElements() {
+    return Array.from(document.querySelectorAll(
+        "a, button, input, select, textarea, [tabindex]:not([tabindex='-1'])"
+    )).filter(element => {
+        if (element.disabled) return false;
+
+        const style = window.getComputedStyle(element);
+        if (style.display === "none" || style.visibility === "hidden") return false;
+
+        const rect = element.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0;
+    });
+}
+
+// Her finder vi det næste element i den retning brugeren trykker, ved at sammenligne positionerne på skærmen.
+function findSpatialNavTarget(direction) {
+    if (!spatialNavCurrent) return null;
+
+    const currentRect = spatialNavCurrent.getBoundingClientRect();
+    const currentX = currentRect.left + currentRect.width / 2;
+    const currentY = currentRect.top + currentRect.height / 2;
+
+    let bestElement = null;
+    let bestScore = Infinity;
+
+    getSpatialNavElements().forEach(element => {
+        if (element === spatialNavCurrent) return;
+
+        const rect = element.getBoundingClientRect();
+        const targetX = rect.left + rect.width / 2;
+        const targetY = rect.top + rect.height / 2;
+        const deltaX = targetX - currentX;
+        const deltaY = targetY - currentY;
+
+        if (direction === "up" && deltaY >= 0) return;
+        if (direction === "down" && deltaY <= 0) return;
+        if (direction === "left" && deltaX >= 0) return;
+        if (direction === "right" && deltaX <= 0) return;
+
+        const mainDistance = direction === "up" || direction === "down"
+            ? Math.abs(deltaY)
+            : Math.abs(deltaX);
+        const sideDistance = direction === "up" || direction === "down"
+            ? Math.abs(deltaX)
+            : Math.abs(deltaY);
+        const score = mainDistance + sideDistance * 2;
+
+        if (score < bestScore) {
+            bestScore = score;
+            bestElement = element;
+        }
+    });
+
+    return bestElement;
+}
+
+// Her sætter vi fokus på det valgte element og giver det en klasse så vi kan se hvor brugeren er.
+function setSpatialNavCurrent(element) {
+    if (spatialNavCurrent) {
+        spatialNavCurrent.classList.remove("spatialNavFocus");
+    }
+
+    spatialNavCurrent = element;
+
+    if (spatialNavCurrent) {
+        spatialNavCurrent.classList.add("spatialNavFocus");
+        spatialNavCurrent.focus({ preventScroll: true });
+        spatialNavCurrent.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+}
+
+// Her tænder eller slukker vi for spatial navigation, og vælger det første element hvis vi tænder den.
+function toggleSpatialNav() {
+    spatialNavActive = !spatialNavActive;
+
+    if (!spatialNavActive) {
+        if (spatialNavCurrent) {
+            spatialNavCurrent.classList.remove("spatialNavFocus");
+        }
+        spatialNavCurrent = null;
+        return;
+    }
+
+    const elements = getSpatialNavElements();
+    if (elements.length > 0) {
+        setSpatialNavCurrent(elements[0]);
+    }
+}
+
+// Her lytter vi efter tastetryk på hele siden, så enter kan tænde funktionen og piletaster samt wasd kan flytte fokus.
+document.addEventListener("keydown", event => {
+    const key = event.key.toLowerCase();
+
+    if (key === "enter" && !spatialNavActive) {
+        event.preventDefault();
+        toggleSpatialNav();
+        return;
+    }
+
+    if (!spatialNavActive) return;
+
+    if (key === "escape") {
+        event.preventDefault();
+        toggleSpatialNav();
+        return;
+    }
+
+    if (key === "enter" && spatialNavCurrent) {
+        event.preventDefault();
+        spatialNavCurrent.click();
+        return;
+    }
+
+    const directionMap = {
+        arrowup: "up",
+        arrowdown: "down",
+        arrowleft: "left",
+        arrowright: "right",
+        w: "up",
+        s: "down",
+        a: "left",
+        d: "right"
+    };
+
+    const direction = directionMap[key];
+    if (!direction) return;
+
+    event.preventDefault();
+
+    const nextElement = findSpatialNavTarget(direction);
+    if (nextElement) {
+        setSpatialNavCurrent(nextElement);
+    }
+});
