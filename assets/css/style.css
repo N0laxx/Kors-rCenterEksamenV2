@@ -1,0 +1,1212 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+html {
+    scroll-behavior: smooth;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    font-family: "Open Sans", sans-serif;
+    line-height: 1.5;
+}
+
+:root {
+    /* Farver */
+    --lightBlue: #E5F1FF;
+    --iconBlue: #005FCC;
+    --primaryBlue: #004799;
+    --lightGreen: #E8F0E5;
+    --iconGreen: #8AB37F;
+    --darkGreen: #2E6041;
+    --lightRed: #FAE0DB;
+    --darkRed: #970A07;
+
+    /* House roots */
+    --roofBlue:rgb(0, 0, 88);
+    --wallRed:rgb(143, 0, 0);
+
+    /* Spacers */
+    --tinySpacer: 0.625rem;
+    --miniSpacer: 0.938rem;
+    --smallSpacer: 1.563rem;
+    --mediumSpacer: 3.125rem;
+    --largeSpacer: 6.25rem;
+    --hugeSpacer: 9.375rem;
+
+    /* Border radius */
+    --smallBorderRadius: 8px;
+    --largeBorderRadius: 20px;
+
+    /* Box shadow */
+    --shadowStandard: 3px 3px 4px rgba(0, 0, 0, 0.2);
+    --shadowHover: 4px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Genrel styling */
+main{
+    padding-inline: 100px;
+}
+
+h1 {
+    font-size: 3rem;
+    color: var(--primaryBlue);
+}
+
+h2 {
+    font-size: 2.25rem;
+    color: var(--primaryBlue);
+}
+
+h3 {
+    font-size: 2rem;
+    color: var(--primaryBlue);
+}
+
+h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+p {
+    font-size: 1.25rem;
+}
+
+.pFat {
+    font-weight: 600;
+}
+
+.pSmall {
+    font-size: 1rem;
+}
+
+.pRed {
+    color: var(--darkRed);
+    font-weight: 600;
+}
+
+section {
+    margin-block: var(--mediumSpacer);
+}
+
+/*  */
+/* Sprogskifter */
+/*  */
+.languageSwitch {
+    margin-inline: 100px;
+    margin-block: var(--tinySpacer);
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 1rem;
+    font-size: 1.2rem;
+    
+}
+
+.languageSwitchButtons {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    border: 2px solid var(--primaryBlue);
+    border-radius: 50px;
+    padding: 0.4rem;
+}
+
+.langButton {
+    border: none;
+    background: transparent;
+    padding: 1rem 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s ease;
+    color: black;
+}
+
+.langButton:hover {
+    background: var(--lightBlue);
+}
+
+.langButton.activeButton {
+    background: var(--primaryBlue);
+    color: white;
+    font-weight: bold;
+}
+
+/*  */
+/* Navigationsbar */
+/*  */
+nav {
+    position: relative;
+    height: 100px;
+    padding: 0 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadowStandard);
+}
+
+nav img {
+    height: 70px;
+}
+
+.navLinkContainer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    list-style: none;
+    z-index: 1000;
+}
+
+.navLinkContainer a {
+    position: relative;
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+    color: black;
+    border-radius: var(--largeBorderRadius);
+    font-size: 1.2rem;
+    transition: 0.2s ease;
+}
+
+.navLinkContainer a:hover {
+    background: var(--primaryBlue);
+    color: white;
+}
+.navLinkContainer a:focus-within {
+    background: var(--primaryBlue);
+    color: white;
+}
+
+/* Her er koden til active stadiet, altså blå med streg under */
+.navLinkContainer a.active {
+    color: var(--primaryBlue);
+    font-weight: bold;
+}
+
+/* For at kunne sætte aktiv-stadiet på linket bruger vi pseudo-elementet ::after. For at kunne vise selve stregen skal vi bruge content: ";, position absoloute ligger sig til a linket den hører til. For at den får den rette bredde, bruges Width: calc(100% - 2rem), som gør stregen ligeså bred som hele containeren og derefter trækker plads fra både højre og venstre.*/
+.navLinkContainer a.active::after {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    bottom: 0.2rem;
+    width: calc(100% - 2rem);
+    height: 4px;
+    background: var(--primaryBlue);
+    border-radius: 50px;
+}
+
+/* Dropdown indhold*/
+.dropdownContent {
+    position: absolute;
+    top: 100%;
+    left: 0px;
+    background: var(--primaryBlue);
+    padding: 1rem;
+    border-radius: 0 0 var(--largeBorderRadius) 0;
+    box-shadow: var(--shadowStandard);
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s ease;
+    z-index: 999;
+}
+
+.dropdown:focus-within .dropdownContent {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Dropdown ikon og tekst */
+.dropdownContent a {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: white;
+    border-radius: var(--largeBorderRadius);
+    transition: 0.2s ease;
+}
+
+.dropdownContent a:hover {
+    background: var(--lightBlue);
+    color: #000000;
+}
+
+.dropdownIcon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.dropdownTextContent p, h5 {
+    font-size: 1rem;
+    line-height: 1.5;   
+}
+
+.dropdownContent a.active {
+    background: var(--lightBlue);
+    color: black;
+    font-weight: bold;
+}
+
+.dropdownContent a.active::after {
+    display: none;
+}
+
+.navLinkContainer a.active:hover,
+.navLinkContainer a.active:focus-within {
+    background: var(--primaryBlue);
+    color: white;
+}
+
+.navLinkContainer a.active:hover::after, .navLinkContainer a.active:focus-within::after {
+    background: white;
+}
+
+.burgerButton {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primaryBlue);
+    font-size: 2rem;
+    transition: 0.2s ease;
+}
+
+.burgerButton:hover {
+    color: black;
+}
+
+/*  */
+/* Header forside */
+/*  */
+.landingPageHero {
+    background-image: url("../img/headerImg.jpg");
+    background-size: cover;
+    background-position: center 70%;
+    min-height: 85vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.landingPageHeroContent {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+    justify-content: center;
+    padding: var(--mediumSpacer) var(--largeSpacer);
+    gap: 2rem;
+}
+
+.welcome {
+    background: white;
+    padding: 40px;
+    border-radius: var(--largeBorderRadius);
+}
+
+.welcome {
+    grid-column: 1 / 7;
+}
+
+.genrelInfoCard {
+    background: var(--lightBlue);
+    padding: var(--mediumSpacer);
+    border-radius: var(--largeBorderRadius);
+}
+
+.genrelInfoCard {
+    grid-column: 8 / 13;
+}
+
+.genrelInfoCardContent {
+    border: 2px solid var(--primaryBlue);
+    padding: var(--mediumSpacer);
+    border-radius: var(--largeBorderRadius);
+}
+
+.dayAndTimeContainer {
+    display: flex;
+    justify-content: space-between;
+    margin: var(--tinySpacer) 0;
+}
+
+.genrelInfoCardContent a {
+    display: block;
+    text-align: right;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--primaryBlue);
+    margin-bottom: var(--mediumSpacer);
+}
+
+.genrelInfoCardContent a:hover {
+    text-decoration: underline;
+}
+
+.genrelInfoCard button {
+    font-size: 1.5rem;
+    width: 100%;
+    padding: 15px;
+    border-radius: var(--largeBorderRadius);
+    border: 1px solid var(--primaryBlue);
+    background: none;
+    color: var(--primaryBlue);
+    cursor: pointer;
+    margin-block: 2rem;
+    transition: 0.4s ease;
+}
+
+.genrelInfoCard button:hover {
+    background: var(--primaryBlue);
+    color: white;
+}
+
+/*  */
+/* Scroll pil */
+/*  */
+.scrollDown {
+    position: absolute;
+    bottom: 10rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.scrollDown a {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50px;
+    background: var(--primaryBlue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/*  */
+/* Akut oplysninger */
+/*  */
+.emergencyBar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background:var(--lightRed);
+}
+
+.emergencyBarContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: var(--mediumSpacer);
+    flex-wrap: wrap;
+}
+
+.emergencyTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #b30000;
+    font-size: 2rem;
+}
+
+.emergencyBarInformation {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.emergencyBarInformation p {
+    color: var(--darkRed);
+}
+
+.emergencyBarInformation hr {
+    border: none;
+    width: 1px;
+    height: 1.5rem;
+    background: var(--darkRed);
+}
+
+.emergencyBarNotAbsolute {
+    position: static;
+}
+
+/* Footer */
+footer {
+    background: var(--primaryBlue);
+}
+
+footer h4 {
+    color: hsl(0, 0%, 100%);
+}
+
+footer a, footer p {
+    color: hsl(0, 0%, 100%);
+    font-size: 1.25rem;
+    margin-top: var(--tinySpacer);
+}
+
+.footerContent {
+    margin-inline: 100px;
+    padding-block: var(--mediumSpacer);
+}
+
+.footerContentColumns {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3rem;
+}
+
+.footerContentColumn:nth-child(1) {
+    grid-column: 1 / 5;
+}
+
+.footerContentColumn:nth-child(2) {
+    grid-column: 5 / 9;
+}
+
+.footerContentColumn:nth-child(3) {
+    grid-column: 9 / 13;
+}
+
+.openingHours {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footerLinks {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Titel og hjælpeknapper */
+.sectionTitel {
+    display: flex;
+    gap: 2.2rem;
+    align-items: center;
+}
+
+.helpTools {
+    display: flex;
+    gap: var(--smallSpacer);
+}
+
+.btnTool, .navBtn {
+    background: var(--lightBlue);
+    color: var(--primaryBlue);
+    padding: var(--miniSpacer);
+    border-radius: var(--smallBorderRadius);
+    text-decoration: none;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.btnTool:hover, .navBtn:hover{
+    background: #B2D6FF;
+}
+
+/*LINK SIDENlinks nav*/
+.linksNav{
+    display: flex;
+    gap: var(--miniSpacer);
+}
+
+/*Generel card sektion styling*/
+/* Align-items stretch bruges til at alle kortene får samme højde i grided. */
+.cardSection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    align-items: stretch;
+    margin-top: var(--miniSpacer);
+}
+
+.linkCard {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: hsl(0, 0%, 0%);
+    padding: var(--mediumSpacer);
+    border-radius: var(--smallBorderRadius);
+    box-shadow: var(--shadowStandard);
+    cursor: pointer;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+}
+
+.cardFooter {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--tinySpacer);
+}
+
+/* Individuel styling for det grønne kort */
+.linkCardGreen {
+    background: var(--lightGreen);
+}
+
+.linkCardGreen:hover {
+    background: #D3E2D0;
+    box-shadow: var(--shadowHover);
+}
+
+.linkCardGreen hr{
+    width: var(--largeSpacer);
+    border-radius: var(--largeBorderRadius);
+    border: 2px solid var(--darkGreen);
+    margin-top: var(--tinySpacer);
+}
+
+.linkCardGreen i {
+    font-size: 2.25rem;
+    color: var(--iconGreen);
+}
+
+.linkCardGreen h3{
+    margin-left: var(--miniSpacer);
+    color: var(--darkGreen);
+}
+
+.linkCardGreen p {
+    padding-top: var(--miniSpacer);
+}
+
+.linkIcon {
+    color: var(--darkGreen);
+    font-size: 1.2rem;
+}
+
+/* Individuel styling for det blå kort */
+.linkCardBlue {
+    background: var(--lightBlue);
+}
+
+.linkCardBlue:hover {
+    background: #B2D6FF;
+    box-shadow: var(--shadowHover);
+}
+
+.linkCardBlue i {
+    font-size: 2.25rem;
+    color: var(--iconBlue);
+    margin-right: var(--miniSpacer);
+}
+
+.linkCardBlue h3 {
+    color: var(--primaryBlue);
+}
+
+.linkCardBlue p {
+    padding-top: var(--miniSpacer);
+}
+
+.cornerButton {
+    padding: var(--tinySpacer) var(--tinySpacer);
+    border-right: 2.5px solid var(--primaryBlue);
+    border-bottom: 2.5px solid var(--primaryBlue);
+    border-bottom-right-radius: var(--largeBorderRadius);
+    color: var(--primaryBlue);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.bloodIcon.bloodIcon {
+    color: var(--darkRed);
+}
+
+/* Individuel stylingen for billede kort */
+.imgCardSection {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    align-items: stretch;
+}
+
+.linkCardImg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--lightBlue);
+    border-radius: var(--smallBorderRadius);
+    overflow: hidden;
+    text-decoration: none;
+    color: black;
+    box-shadow: var(--shadowStandard);
+}
+
+.linkCardImg:hover {
+    background: #B2D6FF;
+    box-shadow: var(--shadowHover);
+}
+
+.linkCardImgContent {
+    padding: var(--miniSpacer);
+    display: flex;
+    flex-direction: column;
+}
+
+.cardImg {
+    height: 22rem;
+    overflow: hidden;
+}
+
+.cardImg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.linkCardImgContent h3 {
+    color: var(--primaryBlue);
+}
+
+.linkCardImgContent p {
+    padding-top: var(--miniSpacer);
+}
+
+/* Individuel styling for nyheds card */
+.nyhedTitel {
+    display: flex;
+    justify-content: space-between;
+}
+
+.nyhedTitel p {
+    line-height: 5px;
+    font-size: smaller;
+}
+
+.sectionWithCardsAndPhotos {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+}
+
+.sectionWithCardsAndPhotosContent {
+    grid-column: 1 / 7;
+}
+
+.sectionWithCardsAndPhotosContent li{
+    font-size: 1.25rem;
+}
+
+.textSection {
+    width: 100%;
+}
+
+.textContent {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-block: var(--smallSpacer);
+}
+
+.sectionWithCardsAndPhotosSidebar {
+    grid-column: 9 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sectionWithCardsAndPhotosSidebar img {
+    width: 100%;
+    max-height: 40rem;
+    object-fit: cover;
+    border-radius: var(--smallBorderRadius);
+}
+
+.sidebarCards {
+    grid-template-columns: 1fr;
+}
+
+.bottomCard {
+    margin-top: auto;
+}
+
+.priceDiv {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid black;
+    margin-bottom: var(--miniSpacer);
+}
+
+.noList {
+    list-style: none;
+}
+
+.divRed {
+    background: var(--lightRed);
+    padding: var(--smallSpacer);
+    border-radius: var(--smallBorderRadius);
+}
+
+/*  */
+/* Før dit lægebesøg cyklus? */
+/*  */
+.fullWidthBlueSection {
+    background: var(--lightBlue);
+    padding: var(--mediumSpacer);
+    margin-inline: -100px;
+    padding-inline: 100px;
+}
+
+.fullWidthBlueSection .btnTool {
+    margin-bottom: var(--smallSpacer);
+    border: 2px solid var(--primaryBlue);
+}
+
+.fullWidthBlueSectionFlex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fullWidthBlueSectionFlex i {
+    font-size: 15rem;
+    color: var(--iconBlue);
+    margin-right: var(--largeSpacer);
+}
+
+.patientJourneyContainer{
+    display: grid;
+    grid-template-columns:1fr auto 1fr auto 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.journeyColumn {
+    display: flex;
+    flex-direction: column;
+}
+
+.journeyHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--miniSpacer);
+    margin-bottom: var(--tinySpacer);
+}
+
+.journeyHeader i {
+    font-size: 2.5rem;
+    margin-right: 0;
+}
+
+.journeyColumn hr {
+    width: var(--largeSpacer);
+    border: 2px solid var(--primaryBlue);
+    border-radius: var(--largeBorderRadius);
+    margin-bottom: var(--smallSpacer);
+}
+
+.journeyColumn p {
+    max-width: 28rem;
+}
+
+.journeyArrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.journeyArrow i {
+    font-size: 3rem;
+    color: var(--primaryBlue);
+}
+
+.journeyColumn a {
+    color: black;
+}
+
+.journeyColumn a:hover {
+    color: var(--primaryBlue);
+}
+
+/*  */
+/*Personale */
+/*  */
+.staffButton{
+    background: var(--lightBlue);
+    padding: 0.938rem;
+    border-radius: var(--smallBorderRadius);
+}
+
+.staffButtons{
+   margin-top: var(--smallSpacer); 
+}
+
+.staff{
+    background: var(--lightBlue);
+    padding: var(--mediumSpacer) var(--smallSpacer) 0 var(--mediumSpacer);
+}
+
+.staffArticle{
+    display: flex;
+    max-width: 80.25rem;
+    margin-top: var(--mediumSpacer);
+}
+
+.staffArticle img{
+    object-fit: cover;
+    border-radius: var(--smallBorderRadius);
+}
+
+.staffText{
+    max-width: 45rem ;
+    margin: var(--miniSpacer) var(--smallSpacer);
+}
+
+.occupation{
+    margin: 0  0 var(--miniSpacer) var(--smallSpacer);
+}
+
+/* Stylingen her sørger for at huset forbliver i midten af siden. */
+.mainStyling {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Stylingen her sørger for at huset ikke bliver for bredt. */
+.houseWrapper {
+    width: 100vw;
+    max-width: 56rem;
+    min-width: 24rem;
+}
+
+/* Stylingen for roof containeren, hele taget får position relative så vi senere kan flytte roofBody, roofRidge (Tagryggen/Den røde bue på toppen) og roofWindow.*/
+.roof {
+    position: relative;
+    width: 100%;
+    height: 10rem;
+}
+
+/* For at lave selve taget går vi ind og sætter position absoloute bare for at vi kan rykke taget i roof-containeren, Vi sætter bottom til 0 da den skal lige sig i bunden af roof-containeren. Vi sætter left, right og height for at fortælle hvor langt den skal gå ud og hvor høj den skal være disse kan ikke være blanke da der så ikek vil blive vist et tag. clip-path:polygon bruges til at forme taget ved at tage punkterne i de 4 hjørner og placerer dem en efter en i et koordiantsystem, så de alle starter i punktet (0 0), her kan man så ændre om de skal flytte sig på x eller y aksen og dermed former man taget.*/
+.roofBody {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 85%;
+    background: var(--roofBlue);
+    clip-path: polygon(0% 100%, 8% 0%, 92% 0%, 100% 100%);
+}
+
+/* Her kommer der styling til den lille tagryg eller det røde punkt med vinduet i med left rykker vi den til vesntre så den starter i midten af containerne den er altså derfor ikke centreret og vi rykker den derfor tilbage med transform translate og beder den rykke tilbage med 50% af sin bredde så den er centreret. Og så bruger vi border-radius til at runde hjørnerne. Til sidst centrerer vi roofWindow inde i midten af roofRidge-containeren.*/
+.roofRidge {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15%;
+    height: 70%;
+    background: var(--wallRed);
+    border-radius: 50% 50% 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.roofWindow {
+    width: 50%;
+    height: 50%;
+    background: var(--lightBlue);
+    border-radius: 50%;
+}
+
+/* Her kommer koden til væggene*/
+.houseBody {
+    display: flex;
+}
+
+/* Flex bruges her til, at styre størrelsen når der skirves 0 0 1.5rem fortæller vi den med de første to tal flex-grow og flex-shrink at den ikke må vokse eller skrumpe og så er sidste tal tykkelsen på dem */
+.walls {
+    flex: 0 0 3rem;
+    background: var(--wallRed);
+    min-height: 25rem;
+}
+
+/* Dette her er så hvor vi bestemmer størrelsen af mission og værdier, her siger vi at den skal tage den resterende plads og gør dem så til flex og kolonne for at de står ovenpå hinanden. */
+.houseBodyValues {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Her er koden til missionsknappen */
+.mission {
+    background: var(--white);
+    border: 1px solid var(--roofBlue);
+    cursor: pointer;
+    min-height: 5rem;
+    transition: 0.2s ease;
+    font-size: 2rem;
+}
+
+.mission:hover {
+    background: var(--primaryBlue);
+    transform: scale(1.01);
+    color: white;
+}
+
+/* ── Her er kode til værdier── */
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+    flex: 1;
+}
+
+.values li {
+    display: contents;
+}
+
+.value {
+    background: var(--white);
+    border: 1px solid var(--roofBlue);
+    cursor: pointer;
+    min-height: 4.5rem;
+    transition: 0.2s ease;
+    font-size: 1.2rem;
+}
+
+.value:hover {
+    background: var(--primaryBlue);
+    transform: scale(1.01);
+    color: white;
+}
+
+/*Her er kode til fundamentet*/
+.fundament {
+    background: var(--lightBlue);
+    border: 2px solid var(--primaryBlue);
+    padding: 2rem;
+}
+
+/* on page navigation */
+.onPageNav{
+    position: fixed;
+    right: 0;
+    top: 9rem;
+    background: var(--lightBlue);
+    padding: var(--miniSpacer) var(--mediumSpacer);
+    border-radius: var(--smallBorderRadius) 0 0 var(--smallBorderRadius);
+    border: 2px solid var(--primaryBlue);
+    max-width: 40rem;
+    overflow: visible;
+}
+
+.onPageNav li{
+    list-style: none;
+    margin-block: var(--tinySpacer);
+}
+
+.onPageNav a{
+    text-decoration: none;
+    color: var(--primaryBlue);
+    font-size: 1.2rem;
+    font-weight: bolder;
+}
+
+.onPageNav a:hover{
+    color: var(--iconBlue);
+}
+
+/* priser til attester */
+.priceLabel{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 32rem;
+    align-items: end;
+}
+
+.priceLabel hr{
+    grid-column-end: span 2;
+    width: 32rem;
+    border: 1.3px solid var(--primaryBlue);
+}
+
+.priceLabel p{
+    margin: var(--miniSpacer) var(--smallSpacer) 0 ;
+}
+
+.price{
+    justify-self: right;
+}
+
+@media (max-width: 992px) {
+    /* Navigation */
+    nav {
+        padding: 0 2rem;
+    }
+    
+    .burgerButton {
+        display: block;
+        z-index: 1000;
+    }
+    
+    .navLinkContainer {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0.5rem;
+        box-shadow: var(--shadowStandard);
+        visibility: hidden;
+        transition: 0.2s ease;
+    }
+    
+    .navLinkContainer.activeMenu {
+        visibility: visible;
+    }
+    
+    .navLinkContainer li {
+        width: 100%;
+    }
+    
+    .navLinkContainer a {
+        width: 100%;
+        display: block;
+    }
+
+    .dropdownContent {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        flex-direction: column;
+        background: transparent;
+        box-shadow: none;
+        padding: 0 0 0 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .dropdown:hover .dropdownContent, .dropdown:focus-within .dropdownContent {
+        display: flex;
+    }
+    
+    .dropdownContent a {
+        background: var(--lightBlue);
+        color: black;
+        margin-top: 0.5rem;
+    }
+
+    .roof {
+        height: 7.5rem;
+    }
+    
+    .wallSide {
+        flex-basis: 2rem;
+        min-height: 18rem;
+    }
+
+    .mission {
+        min-height: 5rem;
+        font-size: 1.2rem;
+    }
+
+    .value {
+        font-size: 1.2rem;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .roof {
+        height: 5rem;
+    }
+
+    .wallSide {
+        flex-basis: 1.5rem;
+        min-height: 14rem;
+    }
+
+    .mission {
+        min-height: 4rem;
+        font-size: 1rem;
+    }
+
+    .value {
+        font-size: 0.8rem;
+    }
+
+    .fundament {
+        padding: 1.5rem;
+    }
+
+/* Text section */
+
+.sectionText p{
+    max-width: 53.125rem;
+}
+
+/*links nav*/
+.linksNav{
+    margin: var(--smallSpacer) 0 var(--largeSpacer) 0;
+    display: flex;
+}
+
+.navBtn {
+    background: var(--lightBlue);
+    padding: 0.938rem;
+    border-radius: var(--smallBorderRadius);
+    margin: 0 var(--miniSpacer) 0 0;
+    text-decoration: none;
+    color: #000000;
+}
+}
+
+.nyhedTitel{
+    display: flex;
+    justify-content: space-between;
+}
+
+.nyhedTitel p{
+    line-height: 5px;
+    font-size: smaller;
+}
+
+.staffText{
+    max-width: 45rem ;
+    margin: var(--miniSpacer) var(--smallSpacer);
+}
+
+.occupation{
+    margin: 0  0 var(--miniSpacer) var(--smallSpacer);
+}
