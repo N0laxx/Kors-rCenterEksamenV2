@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lægecenter korsør's lægeattester, priser og udeblivelse" />
+    <meta name="keywords" content="Korsør, Lægehus, Lægecenter, Klinik, Priser, Udeblivelse, Lægeattest" />
+    <title>Lægecenter Korsør | Lægeattester, priser og udeblivelse</title>
+    <link rel="icon" type="image/x-icon" href="./assets/img/faviconLK.png">
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/app.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="languageSwitch">
+      <p>Sprog / Language:</p>
+      <div class="languageSwitchButtons">
+        <button class="langButton activeButton">DA</button>
+        <button class="langButton">EN</button>
+      </div>
+    </div>
+    <nav>
+      <a href="./index.html">
+        <img src="./assets/img/logo.png" alt="Lægecenter Korsørs Logo" />
+      </a>
+      <button class="burgerButton">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="navLinkContainer">
+        <li>
+          <a href="./index.html">Forside</a>
+        </li>
+        <li>
+          <a href="./emergency.html">Akut sygdom</a>
+        </li>
+        <li>
+          <a href="./bloodtestAndEKG.html">Blodprøver og EKG</a>
+        </li>
+        <li class="dropdown">
+          <a href="#" class="active">Besøg ved lægen ▾</a>
+          <ul class="dropdownContent">
+            <li>
+              <a href="./timeBooking.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-calendar"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Tidsbestilling</h5>
+                  <p>
+                    Her kan du bestille tid til din konsultation i klinikken
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./onlineConsultation.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-laptop-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Online konsultation</h5>
+                  <p>Her kan du læse om e-konsulation og videokonsulation</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./beforeYourDoctorVisit.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Før dit lægebesøg</h5>
+                  <p>
+                    Her kan du læse om hvordan du forbereder dig til dit
+                    lægebesøg
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./prices.html" class="active">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-notes-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Lægeattester og udeblivelse</h5>
+                  <p>Her kan du læse attester og priser</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./adressAndOpening.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Adresse og åbningstider</h5>
+                  <p>Her er finder du klinikkens adresse og åbningstider</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./criticismAndSuggestions.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-file-pen"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Forslag og kritik</h5>
+                  <p>Her kan du læse om hvordan du giver kritik og forslag</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#">Patientinfo og rettigheder ▾</a>
+          <ul class="dropdownContent">
+            <li>
+              <a href="./assistiveAppliances.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-suitcase-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Hjælpemidler</h5>
+                  <p>
+                    Her kan du læse om hjælpemidler og støtte ved sunhedsbesøg
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./chronicIllness.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Kronisk sygdom</h5>
+                  <p>Her kan du læse om dit forløb som kronikker</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./addictiveDrugs.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-pills"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Vanedannende medicin</h5>
+                  <p>Her kan du læse om regler angående vanedannende medicin</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./privacyPolicy.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-book-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Privatlivspolitik</h5>
+                  <p>Her kan du læse om alle dine rettigheder som patient</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="./news.html">Nyt fra klinikken</a>
+        </li>
+        <li class="dropdown">
+          <a href="#">Om klinikken ▾</a>
+          <ul class="dropdownContent">
+            <li>
+              <a href="./valueHouse.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-house-medical"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Klinikkens værdier</h5>
+                  <p>Her kan du læse om regler angående vanedannende medicin</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./meetTheStaff.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Mød personalet</h5>
+                  <p>
+                    Her kan du læse om hjælpemidler og støtte ved besøg i
+                    klinikken
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./becomeADoctorInTraining.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-user-nurse"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Bliv uddannelseslæge</h5>
+                  <p>
+                    Her kan du læse om muligheden for at blive uddannelseslæge
+                    hos os
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="./patientCooperation.html">
+                <div class="dropdownIcon">
+                  <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div class="dropdownTextContent">
+                  <h5>Patient samarbejde</h5>
+                  <p>Her kan du læse om patientsammarbejdet i klinikken</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="./links.html">Nyttige links</a>
+        </li>
+      </ul>
+    </nav>
+    <main>
+      <section class="onPageNav">
+        <ul>
+          <li><a href="#syg2">Sygesikringsgruppe 2 priser</a></li>
+          <li>
+            <a href="#gebyr"
+              >Gebyr ved udeblivelse fra attesttider/private tider</a
+            >
+          </li>
+          <li>
+            <a href="#oversigt">Oversigt over de mest anvendte attester</a>
+          </li>
+          <li>
+            <a href="#kom">Kommunale attester (inklusiv Jobcenter)</a>
+          </li>
+          <li>
+            <a href="#arbskade">Arbejdsskadestyrelsen</a>
+          </li>
+          <li>
+            <a href="#forskOgPens">Forsikrings- og Pensionsattester</a>
+          </li>
+          <li>
+            <a href="#politi">Politiattester</a>
+          </li>
+          <li>
+            <a href="#aKasse">A-kasseattester</a>
+          </li>
+          <li>
+            <a href="#bilAttest">Kørekortsattest</a>
+          </li>
+          <li>
+            <a href="#handicap">Handicapskilt</a>
+          </li>
+          <li>
+            <a href="#muliTilArbejde">Mulighedserklæringer til arbejdsgiver</a>
+          </li>
+          <li>
+            <a href="#friAttest">”Frie attester”</a>
+          </li>
+          <li>
+            <a href="#privKons">Privatkonsultation</a>
+          </li>
+          <li>
+            <a href="#egenBeta">Egenbetaling sygesikringsgruppe 2</a>
+          </li>
+          <li>
+            <a href="#rejse">Rejseforsikringsattest</a>
+          </li>
+          <li>
+            <a href="#helRøg">Helbredsattest røgdykker</a>
+          </li>
+          <li>
+            <a href="#seleAttest">Attest til fritagelse for sikkerhedssele</a>
+          </li>
+          <li>
+            <a href="#ansTilPark">Ansøgning til parkeringskort</a>
+          </li>
+          <li>
+            <a href="#falck">Helbredsgodkendelse Falck</a>
+          </li>
+          <li>
+            <a href="#futFut">Jernbaneattest</a>
+          </li>
+          <li>
+            <a href="#fuldmagt">Fremtidsfuldmagt/værgemål</a>
+          </li>
+          <li>
+            <a href="#uddAttest">Attester til Uddannelsesministeriet</a>
+          </li>
+          <li>
+            <a href="#kapitalAttest"
+              >Kapitalpensionsattest "Livstruende sygdom"</a
+            >
+          </li>
+          <li>
+            <a href="#opholdAttest"
+              >Udlændingeområdet, helbredsattest i forbindelse med ansøgning om
+              opholdstilladelse</a
+            >
+          </li>
+          <li>
+            <a href="#domAttest"
+              >Domstolsstyrelsen, dokumentation sygdom som lovlig forfald</a
+            >
+          </li>
+          <li><a href="#udskrift">Udskrivelse af journalmateriale</a></li>
+        </ul>
+      </section>
+      <section id="syg2" class="textSection">
+        <div class="sectionTitel">
+          <h1>Lægeattester og udeblivelse</h1>
+          <div class="helpTools helpToolsMargin">
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/speakIcon.png"
+                alt="Læse højt ikon"
+              />
+              Læs op
+            </a>
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/wordbookIcon.png"
+                alt="Ordbog ikon"
+              />
+              Ordbog
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="sectionWithCardsAndPhotos">
+        <div class="sectionWithCardsAndPhotosContent">
+          <div class="textContent">
+            <h2>Sygesikringsgruppe 2 priser</h2>
+            <p>
+              Du kan her downloade en prisoversigt for patienter i
+              sygesikringsgruppe 2. På prislisten kan du se prisen, der skal
+              betales ved besøg i klinikken/ved henvendelser til klinikken samt
+              tilskud du som patient i sygesikringsgruppe 2 kan søge fra
+              kommunen.
+            </p>
+            <h3>Omkring lægeattester</h3>
+            <p>
+              Udfærdigelse af lægeattester er en del af vores virke. Der findes
+              mange typer af attester, mange bygger på faste aftaler mellem
+              Lægeforeningen og forskellige myndigheder.Der er forskellige
+              aftaler omkring betaling for udarbejdelse af attester. NB: Alle
+              priser er uden moms
+            </p>
+          </div>
+          <div class="textContent">
+            <div id="gebyr" class="sectionTitel">
+              <h2>Gebyr ved udeblivelse fra attesttider/private tider</h2>
+                <div class="helpTools">
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/speakIcon.png"
+                alt="Læse højt ikon"
+              />
+              Læs op
+            </a>
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/wordbookIcon.png"
+                alt="Ordbog ikon"
+              />
+              Ordbog
+            </a>
+          </div>
+            </div>
+            <p>
+              Ved udeblivelse fra aftalt tid til udfærdigelse af private
+              lægeerklæringer eller attester uden forudgående afbud, opkræves et
+              gebyr på 200 kr. Afbud skal meldes senest dagen før den aftalte
+              tid.
+            </p>
+          </div>
+          <div class="textContent">
+            <div id="oversigt" class="sectionTitel">
+              <h2>Oversigt over de mest anvendte attester</h2>
+                <div class="helpTools">
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/speakIcon.png"
+                alt="Læse højt ikon"
+              />
+              Læs op
+            </a>
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/wordbookIcon.png"
+                alt="Ordbog ikon"
+              />
+              Ordbog
+            </a>
+          </div>
+            </div>
+            <h3 id="kom">Kommunale attester (inklusiv Jobcenter)</h3>
+            <p>
+              Kommunale attester (inklusiv Jobcenter): Bestilles og betales af
+              kommunen.
+            </p>
+            <h3 id="arbskade">Arbejdsskadestyrelsen</h3>
+            <p>
+              Arbejdsskadestyrelsen: Bestilles og betales af
+              Arbejdsskadestyrelsen/forsikringsselskabet
+            </p>
+            <h3 id="forskOgPens">Forsikrings- og Pensionsattester</h3>
+            <p>
+              Forsikrings- og Pensionsattester: Bestilles og betales af
+              forsikringsselskabet. Nogle har fast aftalt honorar; andre ikke,
+              og her er vores priser til forsikringsselskabet (alle priser er
+              uden moms):
+            </p>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>HIV antistofattest:</p>
+                  <p class="pFat">1.593,75Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>FP 220:</p>
+                  <p class="pFat">825Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>FP 300:</p>
+                  <p class="pFat">1.137,50Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>FP 350, 360:</p>
+                  <p class="pFat">1.437,50Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>FP 401 - Lægeattest ved nedsat erhvervsevne:</p>
+                  <p class="pFat">1.625Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>FP 402 - Lægeattest ved nedsat erhvervsevne:</p>
+                  <p class="pFat">1.188,75Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>FP 410:</p>
+                  <p class="pFat">731,25Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>FP 420, 430, 440, 450, 460, 470, 480, 49:</p>
+                  <p class="pFat">1.431,25Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>FP 610:</p>
+                  <p class="pFat">Ikke fast honorar, afhænger af omfanget</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>Sygeforsikringen ”danmark”:</p>
+                  <p class="pFat">Startpris på min på 906,25Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="politi">
+              Politiattester: Betales af rekvirenten (oftest politiet)
+            </h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Undersøgelse kl 8-16:</p>
+                  <p class="pFat">1.031,25Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>Undersøgelse kl 16-08:</p>
+                  <p class="pFat">2.125Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="aKasse">A-kasseattester: Betales af personen selv</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>AR 275, 276, 277:</p>
+                  <p class="pFat">683,75Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="bilAttest">Kørekortsattest</h3>
+            <p>Kørekortsattest betales af personen selv:</p>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Alder under 69 år:</p>
+                  <p class="pFat">500Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>Alder 70 eller derover:</p>
+                  <p class="pFat">650Kr</p>
+                </div>
+              </li>
+              <li>
+                <div class="priceDiv">
+                  <p>
+                    Diabetes-kørekortsattest, stort kørekort, taxakørekort eller
+                    kørekortsattest med tolk- uanset alder:
+                  </p>
+                  <p class="pFat">800Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="handicap">Handicapskilt</h3>
+            <p>
+              Vær opmærksom på at have udfyldt side 1 af ansøgningen og
+              medbringe denne til konsultationen.
+            </p>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Handicapskilt:</p>
+                  <p class="pFat">350Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="muliTilArbejde">Mulighedserklæringer til arbejdsgiver</h3>
+            <p>Sygemeldinger er afskaffet.</p>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Mulighedserklæringer til arbejdsgiver:</p>
+                  <p class="pFat">1.125Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="friAttest">”Frie attester”</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>”Frie attester” betales af rekvirenten:</p>
+                  <p class="pFat">Startpris på minimum 900Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="privKons">Privatkonsultation</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Privatkonsultation:</p>
+                  <p class="pFat">380Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="egenBeta">Egenbetaling sygesikringsgruppe 2</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Egenbetaling sygesikringsgruppe 2:</p>
+                  <p class="pFat">500Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="rejse">Rejseforsikringsattes</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Rejseforsikringsattest:</p>
+                  <p class="pFat">753,75Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="helRøg">Helbredsattest røgdykker</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Helbredsattest røgdykker:</p>
+                  <p class="pFat">1.153,75Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="seleAttest">Attest til fritagelse for sikkerhedssele</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Attest til fritagelse for sikkerhedssele:</p>
+                  <p class="pFat">687,50Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="ansTilPark">Ansøgning til parkeringskort</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Ansøgning til parkeringskort:</p>
+                  <p class="pFat">375Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="falck">Helbredsgodkendelse Falck</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Helbredsgodkendelse Falck:</p>
+                  <p class="pFat">2.500Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="futFut">Jernbaneattest</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Jernbaneattest:</p>
+                  <p class="pFat">2.218,75Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="fuldmagt">Fremtidsfuldmagt/værgemål</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Fremtidsfuldmagt/værgemål:</p>
+                  <p class="pFat">1.843,75Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="uddAttest">Attester til Uddannelsesministeriet</h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Attester til Uddannelsesministeriet:</p>
+                  <p class="pFat">1.058,75Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="kapitalAttest">
+              Kapitalpensionsattest "Livstruende sygdom"
+            </h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>Kapitalpensionsattest "Livstruende sygdom":</p>
+                  <p class="pFat">875Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="opholdAttest">
+              Udlændingeområdet, helbredsattest i forbindelse med ansøgning om
+              opholdstilladelse
+            </h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>
+                    Udlændingeområdet, helbredsattest i forbindelse med
+                    ansøgning om opholdstilladelse:
+                  </p>
+                  <p class="pFat">2.812,50Kr</p>
+                </div>
+              </li>
+            </ul>
+            <h3 id="domAttest">
+              Domstolsstyrelsen, dokumentation sygdom som lovlig forfald
+            </h3>
+            <ul class="noList">
+              <li>
+                <div class="priceDiv">
+                  <p>
+                    Domstolsstyrelsen, dokumentation sygdom som lovlig forfald:
+                  </p>
+                  <p class="pFat">525Kr</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="textContent">
+            <div id="udskrift" class="sectionTitel">
+              <h2>Udskrivelse af journalmateriale</h2>
+               <div class="helpTools">
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/speakIcon.png"
+                alt="Læse højt ikon"
+              />
+              Læs op
+            </a>
+            <a href="#" class="btnTool">
+              <img
+                src="./assets/img/ikoner/wordbookIcon.png"
+                alt="Ordbog ikon"
+              />
+              Ordbog
+            </a>
+          </div>
+            </div>
+            <h3>Takster for udskrift af journalkopi for patienter:</h3>
+            <ul>
+              <li>1. gangsudskrift er gratis</li>
+              <li>
+                Ved 2. eller flergangsudskrift af journal er taksten 10 kr per
+                side, 200 kr ved mere end 10 sider
+              </li>
+            </ul>
+            <p>
+              Andre instanser der skulle ønske udskrivelse af journalmateriale
+              skal sende en skriftlig anmodning med vedlagt samtykke fra
+              patienten. Her gælder FP 610- taksterne.
+            </p>
+            <p>
+              Herudover findes en række andre attester; ved tvivl vil vi
+              anbefale kontakt til klinikken for afklaring.​
+            </p>
+          </div>
+        </div>
+        <div class="sectionWithCardsAndPhotosSidebar">
+          <div class="cardSection sidebarCards">
+            <a
+              href="https://cms86702.sfstatic.io/upload_dir/pics/kbu.pdf"
+              class="linkCard linkCardGreen"
+              target="_blank"
+            >
+              <div class="cardHeader">
+                <i class="fa-solid fa-file-pdf"></i>
+                <h3>Sygsikringsgruppe 2 priser</h3>
+              </div>
+              <hr />
+              <p>
+                Du kan her downloade en prisoversigt for patienter i
+                sygesikringsgruppe 2.
+              </p>
+              <div class="cardFooter">
+                <p>Se prisoversigten her</p>
+                <i class="fa-solid fa-file-pdf"></i></div
+            ></a>
+          </div>
+          <div class="genrelInfoCard bottomCard">
+            <div class="genrelInfoCardContent">
+              <h4>Telefontider</h4>
+              <div class="dayAndTimeContainer">
+                <p>Mandag - Torsdag:</p>
+                <p class="pFat">08:00 - 12:30</p>
+              </div>
+              <div class="dayAndTimeContainer">
+                <p>Fredag:</p>
+                <p class="pFat">08:00 - 12:00</p>
+              </div>
+              <button><i class="fa-solid fa-phone"></i>+45 58 35 03 03</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footerContent">
+        <img
+          src="./assets/img/logoWhite.png"
+          alt="Lægecenter Korsør logo hvid version"
+        />
+        <div class="footerContentColumns">
+          <div class="footerContentColumn">
+            <h4>Adresse</h4>
+            <p>Møllebjergvej 11, Stuen</p>
+            <p>4220 Korsør</p>
+            <a href="./adressAndOpening.html"> Find vej / kørselsvejledning </a>
+          </div>
+          <div class="footerContentColumn">
+            <h4>Åbningstider</h4>
+            <div class="openingHours">
+              <p>Mandag - Torsdag:</p>
+              <p>07:00 - 17:00</p>
+            </div>
+            <div class="openingHours">
+              <p>Fredag:</p>
+              <p>07:00 - 16:00</p>
+            </div>
+            <div class="openingHours">
+              <p>Lørdag - Søndag:</p>
+              <p>Lukket</p>
+            </div>
+            <a href="./adressAndOpening.html"> Alle åbningstider </a>
+          </div>
+          <div class="footerContentColumn footerLinks">
+            <h4>Nyttige links</h4>
+            <a href="https://patientportal.egclinea.com/?id=770" target="_blank"
+              >Patientportalen</a
+            >
+            <a href="./criticismAndSuggestions.html">Kritik og forslag</a>
+            <a href="./privacyPolicy.html">Privatlivspolitik</a>
+            <a href="./links.html">Nyttige links</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
