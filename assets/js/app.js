@@ -243,19 +243,23 @@ document.querySelectorAll("[data-modal]").forEach(button => {
 });
 
 // Så er der kode for frem og tilbage pilene her skal den lytte efter et klik så når der klikkes og den er større en nul altså på side 2 eller 3 skal den gå en side tilbage.
-houseModalPrev.addEventListener("click", () => {
-    if (currentPage > 0) {
-        currentPage--;
-        renderPage();
-    }
-});
+if (houseModalPrev) {
+    houseModalPrev.addEventListener("click", () => {
+        if (currentPage > 0) {
+            currentPage--;
+            renderPage();
+        }
+    });
+}
 // Og for frem pilen er spørgsmålet om vi er på noget mindre end sidste side skal den gå en side frem.
-houseModalNext.addEventListener("click", () => {
-    if (currentPage < currentPages.length - 1) {
-        currentPage++;
-        renderPage();
-    }
-});
+if (houseModalNext) {
+    houseModalNext.addEventListener("click", () => {
+        if (currentPage < currentPages.length - 1) {
+            currentPage++;
+            renderPage();
+        }
+    });
+}
 
 // Her laver vi en funktion som hedder hideModal, her skal vi fjerne classen visible som vi tilføjede tidligere og igen gøre det muligt at scrolle.
 function hideModal() {
@@ -264,4 +268,114 @@ function hideModal() {
 }
 
 // Og når så der klikkes på elementet som er gemt i variablen houseModalClose skal den køre hideModal.
-houseModalClose.addEventListener("click", hideModal);
+if (houseModalClose) {
+    houseModalClose.addEventListener("click", hideModal);
+}
+
+
+
+
+
+
+
+//  */
+// Spatial navigation */
+//  */
+
+// 1. Aktivering - mellemrum tænder og slukker spatial navigation.
+let spatialNavActive = false;
+
+document.addEventListener("keydown", (event) => {
+    const key = event.key;
+
+    // Vi tjekker om brugeren trykker mellemrum.
+    if (key === " " || event.code === "Space") {
+        // Vi stopper siden i at scrolle ned når man trykker mellemrum.
+        event.preventDefault();
+        // Vi skifter mellem tændt og slukket.
+        spatialNavActive = !spatialNavActive;
+        // Vi tilføjer en class på body så CSS kan vise den blå outline omkring fokus.
+        document.body.classList.toggle("spatialNavActive", spatialNavActive);
+
+
+        
+        // Hvis spatial navigation lige er blevet tændt finder vi et startelement.
+        if (spatialNavActive) {
+            const items = getFocusableItems();
+            const nearest = findNearestElement(items, window.innerWidth / 2, window.innerHeight / 2);
+            if (nearest) focusItem(nearest);
+        }
+    }
+});
+
+// 2. Bevægelse - piletaster og WASD flytter fokus op, ned, venstre og højre.
+document.addEventListener("keydown", (event) => {
+    // Hvis spatial navigation er slukket skal piletasterne virke normalt.
+    if (!spatialNavActive) return;
+
+    const key = event.key;
+    let direction = "";
+
+    // Vi tjekker hvilken retning brugeren vil bevæge sig i.
+    if (key === "ArrowUp" || key === "w") direction = "up";
+    if (key === "ArrowDown" || key === "s") direction = "down";
+    if (key === "ArrowLeft" || key === "a") direction = "left";
+    if (key === "ArrowRight" || key === "d") direction = "right";
+
+    // Hvis det ikke var en piletast eller WASD gør vi ingenting.
+    if (!direction) return;
+
+    event.preventDefault();
+
+    // Vi finder det element brugeren står på lige nu.
+    const current = document.activeElement;
+    const rect = current.getBoundingClientRect();
+    const items = getFocusableItems();
+    const nearest = findNearestElement(items, rect.left + rect.width / 2, rect.top + rect.height / 2, direction);
+
+    if (nearest) focusItem(nearest);
+});
+
+// Fokuserbare elementer - links, knapper og h2 overskrifter.
+// h2 kan ikke fokuseres som standard, så vi giver dem tabindex 0.
+document.querySelectorAll("h2").forEach(h2 => h2.tabIndex = 0);
+
+// Her samler vi alle links, knapper og h2 på siden.
+function getFocusableItems() {
+    return [...document.querySelectorAll("a, button, h2")];
+}
+
+// Her sætter vi fokus på et element og scroller det ind i midten af skærmen.
+function focusItem(element) {
+    element.focus({ preventScroll: true });
+    element.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+// Her finder vi det element der er tættest på en bestemt position og retning.
+function findNearestElement(items, x, y, direction) {
+    let nearest = null;
+    let nearestDistance = Infinity;
+
+    items.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        const itemX = rect.left + rect.width / 2;
+        const itemY = rect.top + rect.height / 2;
+        const diffX = itemX - x;
+        const diffY = itemY - y;
+
+        // Vi springer elementer over der ligger i den forkerte retning.
+        if (direction === "up" && diffY >= 0) return;
+        if (direction === "down" && diffY <= 0) return;
+        if (direction === "left" && diffX >= 0) return;
+        if (direction === "right" && diffX <= 0) return;
+
+        const distance = diffX * diffX + diffY * diffY;
+
+        if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearest = item;
+        }
+    });
+
+    return nearest;
+}

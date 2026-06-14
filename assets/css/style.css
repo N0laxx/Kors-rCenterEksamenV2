@@ -133,6 +133,13 @@ section {
     font-weight: bold;
 }
 
+/* Spatial navigation */
+body.spatialNavActive :focus {
+    outline: 3px solid var(--iconBlue);
+    outline-offset: 3px;
+}
+
+
 /*  */
 /* Navigationsbar */
 /*  */
